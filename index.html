@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta SOS</title>
+    <style>
+        :root {
+            --bg-principal: #0a0f1d;
+            --bg-card: #141b2d;
+            --neon-azul: #00f0ff;
+            --neon-vermelho: #ff0055;
+            --texto: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .celular-container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-card);
+            border: 2px solid var(--neon-azul);
+            border-radius: 30px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: var(--neon-azul);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--neon-azul);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .conteudo {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .secao-cadastro h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--neon-azul);
+        }
+
+        .grupo-input {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #8a99ad;
+            text-transform: uppercase;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: #1e2640;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--neon-azul);
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Botão de Pânico Futurista */
+        .container-botao-panico {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-height: 200px;
+        }
+
+        .btn-socorro {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ff0055 0%, #990033 100%);
+            border: 4px solid #fff;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 0, 85, 0.6);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: pulsar 2s infinite;
+        }
+
+        .btn-socorro:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.9);
+        }
+
+        @keyframes pulsar {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 85, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 0, 85, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 85, 0); }
+        }
+
+        .btn-salvar {
+            background: var(--neon-azul);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Menu de Navegação Inferior */
+        nav {
+            display: flex;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            background: #0d1527;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            color: #8a99ad;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .nav-btn.ativo {
+            color: var(--neon-azul);
+            font-weight: bold;
+            border-top: 2px solid var(--neon-azul);
+        }
+
+        .escondido {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="celular-container">
+    <header>
+        <h1>CONECTA SOS</h1>
+        <span id="status-rede" class="status-badge">SISTEMA ONLINE</span>
+    </header>
+
+    <div class="conteudo">
+        <div id="tela-principal" class="container-botao-panico">
+            <button class="btn-socorro" onclick="dispararAlerta()">SOS</button>
+            <p style="margin-top: 20px; text-align: center; color: #8a99ad; font-size: 14px;">
+                Toque no botão para enviar sua Ficha Médica e Localização via SMS.
+            </p>
+        </div>
+
+        <div id="tela-cadastro" class="secao-cadastro escondido">
+            <h2>Ficha Médica & Contatos</h2>
+            
+            <div class="grupo-input">
+                <label>Nome Completo</label>
+                <input type="text" id="nome" placeholder="Seu nome">
+            </div>
+
+            <div class="grupo-input">
+                <label>Tipo Sanguíneo</label>
+                <select id="sangue">
+                    <option value="Não Informado">Selecione</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+            </div>
+
+            <div class="grupo-input">
+                <label>Alergias / Condições Médicas</label>
+                <textarea id="alergias" rows="2" placeholder="Ex: Alergia a Dipirona, Asma..."></textarea>
+            </div>
+
+            <div class="grupo-input">
+                <label>Endereço Residencial</label>
+                <input type="text" id="endereco" placeholder="Seu endereço">
+            </div>
+
+            <div class="grupo-input">
+                <label>SMS de Emergência (Número do Contato)</label>
+                <input type="tel" id="contato" placeholder="Ex: 11999999999">
+            </div>
+
+            <button class="btn-salvar" onclick="salvarDados()">Salvar Ficha</button>
+        </div>
+    </div>
+
+    <nav>
+        <button id="btn-nav-sos" class="nav-btn ativo" onclick="mudarTela('sos')">EMERGÊNCIA</button>
+        <button id="btn-nav-perfil" class="nav-btn" onclick="mudarTela('perfil')">FICHA MÉDICA</button>
+    </nav>
+</div>
+
+<script>
+    // Monitor de modo offline nativo do navegador
+    window.addEventListener('online', atualizarStatusRede);
+    window.addEventListener('offline', atualizarStatusRede);
+
+    function atualizarStatusRede() {
+        const badge = document.getElementById('status-rede');
+        if (navigator.onLine) {
+            badge.innerText = "SISTEMA ONLINE";
+            badge.style.color = "#00f0ff";
+        } else {
+            // Se estiver sem internet, avisa que o modo SMS de segurança está ativo
+            badge.innerText = "MODO OFFLINE (SMS ATIVO)";
+            badge.style.color = "#ffaa00";
+        }
+    }
+
+    // Alternar entre as telas do App
+    function mudarTela(tela) {
+        if (tela === 'sos') {
+            document.getElementById('tela-principal').classList.remove('escondido');
+            document.getElementById('tela-cadastro').classList.add('escondido');
+            document.getElementById('btn-nav-sos').classList.add('ativo');
+            document.getElementById('btn-nav-perfil').classList.remove('ativo');
+        } else {
+            document.getElementById('tela-principal').classList.add('escondido');
+            document.getElementById('tela-cadastro').classList.remove('escondido');
+            document.getElementById('btn-nav-sos').classList.remove('ativo');
+            document.getElementById('btn-nav-perfil').classList.add('ativo');
+        }
+    }
+
+    // Salva os dados no próprio celular (Funciona 100% offline com LocalStorage)
+    function salvarDados() {
+        const dados = {
+            nome: document.getElementById('nome').value,
+            sangue: document.getElementById('sangue').value,
+            alergias: document.getElementById('alergias').value,
+            endereco: document.getElementById('endereco').value,
+            contato: document.getElementById('contato').value
+        };
+
+        localStorage.setItem('conecta_sos_dados', JSON.stringify(dados));
+        alert('Ficha médica atualizada com sucesso no banco de dados local!');
+        mudarTela('sos');
+    }
+
+    // Carrega os dados salvos ao abrir o app
+    window.onload = function() {
+        atualizarStatusRede();
+        const dadosSalvos = localStorage.getItem('conecta_sos_dados');
+        if (dadosSalvos) {
+            const dados = JSON.parse(dadosSalvos);
+            document.getElementById('nome').value = dados.nome || '';
+            document.getElementById('sangue').value = dados.sangue || 'Não Informado';
+            document.getElementById('alergias').value = dados.alergias || '';
+            document.getElementById('endereco').value = dados.endereco || '';
+            document.getElementById('contato').value = dados.contato || '';
+        }
+    };
+
+    // Função principal do Botão de Socorro
+    function dispararAlerta() {
+        const dadosSalvos = localStorage.getItem('conecta_sos_dados');
+        
+        if (!dadosSalvos) {
+            alert("Por favor, preencha sua Ficha Médica e cadastre um contato antes de usar.");
+            mudarTela('perfil');
+            return;
+        }
+
+        const dados = JSON.parse(dadosSalvos);
+        if (!dados.contato) {
+            alert("Nenhum número de emergência salvo!");
+            mudarTela('perfil');
+            return;
+        }
+
+        // Tenta obter a localização geográfica (GPS do celular funciona offline se o GPS estiver ativo)
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (posicao) => {
+                    const lat = posicao.coords.latitude;
+                    const lon = posicao.coords.longitude;
+                    const linkMapa = `https://maps.google.com/?q=${lat},${lon}`;
+                    enviarSMS(dados, linkMapa);
+                },
+                (erro) => {
+                    // Caso o GPS esteja desligado ou sem permissão, envia com o endereço residencial
+                    console.log("Não foi possível obter localização em tempo real. Usando endereço fixo.");
+                    enviarSMS(dados, `Endereço Cadastrado: ${dados.endereco}`);
+                },
+                { enableHighAccuracy: true, timeout: 5000 }
+            );
+        } else {
+            enviarSMS(dados, `Endereço Cadastrado: ${dados.endereco}`);
+        }
+    }
+
+    // Monta a mensagem e aciona o gerenciador de SMS nativo do smartphone
+    function enviarSMS(dados, localizacao) {
+        const quebraLinha = "%0A"; // Código para pular linha no link de SMS
+        
+        let textoSMS = `🚨 CONECTA SOS - ALERTA DE EMERGÊNCIA 🚨${quebraLinha}`;
+        textoSMS += `Paciente: ${dados.nome}${quebraLinha}`;
+        textoSMS += `Tipo Sanguíneo: ${dados.sangue}${quebraLinha}`;
+        textoSMS += `Alergias: ${dados.alergias || 'Nenhuma'}${quebraLinha}`;
+        textoSMS += `Local/Mapa: ${localizacao}`;
+
+        // Cria o link nativo que abre o aplicativo de SMS do celular com o número e o texto já prontos
+        // Funciona tanto em Android quanto em iOS
+        const linkSMS = `sms:${dados.contato}?body=${textoSMS}`;
+        
+        // Executa a chamada do SMS
+        window.location.href = linkSMS;
+    }
+</script>
+</body>
+</html>
